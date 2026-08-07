@@ -129,7 +129,7 @@ accept=".pdf,.docx">
 
 <script>
 
-const ejerciciosYoutube={
+const ejerciciosYoutube = {
 
 "sentadilla":"https://www.youtube.com/results?search_query=sentadilla+ejercicio",
 "squat":"https://www.youtube.com/results?search_query=squat+exercise",
@@ -169,6 +169,7 @@ const ejerciciosYoutube={
 "zancadas":"https://www.youtube.com/results?search_query=zancadas+gym",
 
 "lunges":"https://www.youtube.com/results?search_query=lunges"
+
 };
 
 document
@@ -277,7 +278,7 @@ mostrarResultados(encontrados);
 
 function mostrarResultados(lista){
 
-const div=
+const div =
 document.getElementById("resultados");
 
 div.innerHTML="";
@@ -298,13 +299,10 @@ return;
 
 lista.forEach(item=>{
 
-let busqueda=
-encodeURIComponent(item.nombre);
+let miniatura =
+"https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg";
 
-let miniatura=
-`https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg`;
-
-div.innerHTML+=`
+div.innerHTML += `
 
 <div class="card">
 
@@ -316,7 +314,7 @@ ${miniatura}
 💪 ${item.nombre}
 </div>
 
-${item.url}
+${item.url}blank">
 
 ▶ Ver Video
 
@@ -330,8 +328,8 @@ ${item.url}
 
 });
 
-document.getElementById("estado").innerHTML=
-"✅ Ejercicios encontrados: "+lista.length;
+document.getElementById("estado").innerHTML =
+"✅ Ejercicios encontrados: " + lista.length;
 
 }
 
