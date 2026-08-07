@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poli Entrenamiento AI</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js.min.js
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1browser.min.js
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#f5f7fb;
+padding:20px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+header{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+text-align:center;
+margin-bottom:20px;
+}
+
+h1{
+color:#0a4da2;
+}
+
+.upload{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+text-align:center;
+}
+
+input[type=file]{
+margin-top:15px;
+}
+
+.resultados{
+margin-top:25px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.nombre{
+font-size:22px;
+font-weight:bold;
+color:#0a4da2;
+margin-bottom:10px;
+}
+
+.btn{
+display:inline-block;
+padding:10px 15px;
+background:#e62117;
+color:white;
+text-decoration:none;
+border-radius:8px;
+margin-top:10px;
+}
+
+.estado{
+margin-top:20px;
+font-size:16px;
+font-weight:bold;
+color:#0a4da2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>🏋️ Poli Entrenamiento AI</h1>
+<p>Subí un PDF o Word y encontrá videos de cada ejercicio</p>
+</header>
+
+<div class="upload">
+
+<input
+type="file"
+id="archivo"
+accept=".pdf,.docx">
+
+<div class="estado" id="estado"></div>
+
+</div>
+
+<div class="resultados" id="resultados"></div>
+
+</div>
+
+<script>
+
+const ejerciciosYoutube={
+
+"sentadilla":"https://www.youtube.com/results?search_query=sentadilla+ejercicio",
+"squat":"https://www.youtube.com/results?search_query=squat+exercise",
+
+"peso muerto":"https://www.youtube.com/results?search_query=peso+muerto",
+"deadlift":"https://www.youtube.com/results?search_query=deadlift",
+
+"press banca":"https://www.youtube.com/results?search_query=press+banca",
+"bench press":"https://www.youtube.com/results?search_query=bench+press",
+
+"press militar":"https://www.youtube.com/results?search_query=press+militar",
+
+"dominadas":"https://www.youtube.com/results?search_query=dominadas",
+
+"pull up":"https://www.youtube.com/results?search_query=pull+up",
+
+"lat pulldown":"https://www.youtube.com/results?search_query=lat+pulldown",
+
+"jalon":"https://www.youtube.com/results?search_query=jalon+polea",
+
+"remo":"https://www.youtube.com/results?search_query=remo+gym",
+
+"curl biceps":"https://www.youtube.com/results?search_query=curl+biceps",
+
+"biceps":"https://www.youtube.com/results?search_query=curl+biceps",
+
+"triceps":"https://www.youtube.com/results?search_query=triceps+gym",
+
+"fondos":"https://www.youtube.com/results?search_query=fondos+paralelas",
+
+"plancha":"https://www.youtube.com/results?search_query=plank+exercise",
+
+"plank":"https://www.youtube.com/results?search_query=plank+exercise",
+
+"abdominal":"https://www.youtube.com/results?search_query=abdominales",
+
+"zancadas":"https://www.youtube.com/results?search_query=zancadas+gym",
+
+"lunges":"https://www.youtube.com/results?search_query=lunges"
+};
+
+document
+.getElementById("archivo")
+.addEventListener("change",leerArchivo);
+
+async function leerArchivo(e){
+
+const archivo=e.target.files[0];
+
+if(!archivo)return;
+
+document.getElementById("estado").innerHTML=
+"📄 Analizando archivo...";
+
+const ext=archivo.name.split('.').pop().toLowerCase();
+
+if(ext==="pdf"){
+leerPDF(archivo);
+}
+else if(ext==="docx"){
+leerDOCX(archivo);
+}
+
+}
+
+async function leerPDF(file){
+
+const reader=new FileReader();
+
+reader.onload=async function(){
+
+const typedArray=new Uint8Array(this.result);
+
+const pdf=
+await pdfjsLib.getDocument(typedArray).promise;
+
+let texto="";
+
+for(let i=1;i<=pdf.numPages;i++){
+
+const page=
+await pdf.getPage(i);
+
+const content=
+await page.getTextContent();
+
+texto+=content.items
+.map(item=>item.str)
+.join(" ");
+
+}
+
+analizarTexto(texto);
+
+};
+
+reader.readAsArrayBuffer(file);
+
+}
+
+function leerDOCX(file){
+
+const reader=new FileReader();
+
+reader.onload=function(event){
+
+mammoth.extractRawText({
+arrayBuffer:event.target.result
+})
+.then(result=>{
+
+analizarTexto(result.value);
+
+});
+
+};
+
+reader.readAsArrayBuffer(file);
+
+}
+
+function analizarTexto(texto){
+
+texto=texto.toLowerCase();
+
+const encontrados=[];
+
+Object.keys(ejerciciosYoutube)
+.forEach(ejercicio=>{
+
+if(texto.includes(ejercicio)){
+
+encontrados.push({
+nombre:ejercicio,
+url:ejerciciosYoutube[ejercicio]
+});
+
+}
+
+});
+
+mostrarResultados(encontrados);
+
+}
+
+function mostrarResultados(lista){
+
+const div=
+document.getElementById("resultados");
+
+div.innerHTML="";
+
+if(lista.length===0){
+
+div.innerHTML=`
+<div class="card">
+<div class="card-content">
+No se encontraron ejercicios reconocidos.
+</div>
+</div>
+`;
+
+return;
+
+}
+
+lista.forEach(item=>{
+
+let busqueda=
+encodeURIComponent(item.nombre);
+
+let miniatura=
+`https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg`;
+
+div.innerHTML+=`
+
+<div class="card">
+
+${miniatura}
+
+<div class="card-content">
+
+<div class="nombre">
+💪 ${item.nombre}
+</div>
+
+${item.url}
+
+▶ Ver Video
+
+</a>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("estado").innerHTML=
+"✅ Ejercicios encontrados: "+lista.length;
+
+}
+
+</script>
+
+</body>
+</html>
