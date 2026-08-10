@@ -6,8 +6,9 @@
 
 <title>Poli Entrenamiento AI</title>
 
-<script src="om/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.in.js"></script>
+<script src="https://cdnjsom/ajax/libs/pdf.js/3.11.174/pdf.min.js
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammothjs
 
 <style>
 
@@ -216,11 +217,11 @@ arrayBuffer:event.target.result
 })
 .then(resultado=>{
 
+alert(resultado.value);
+
 analizarTexto(resultado.value);
 
 });
-
-};
 
 reader.readAsArrayBuffer(file);
 
@@ -290,10 +291,19 @@ ${item.video}
 
 });
 
-document.getElementById("estado").innerHTML=
+document.getElementById("estado").innerHTML =
 "✅ Ejercicios encontrados: " + lista.length;
 
 }
+
+window.onerror = function(msg,url,line){
+
+alert(
+"ERROR: " + msg +
+"\nLinea: " + line
+);
+
+};
 
 </script>
 
