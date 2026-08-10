@@ -1,17 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Prueba</title>
-</head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Poli Entrenamiento AI</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f7fb;
+    padding:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    max-width:900px;
+    margin:auto;
+}
+
+textarea{
+    width:100%;
+    height:200px;
+    margin-top:15px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+}
+
+iframe{
+    width:100%;
+    height:300px;
+    border:none;
+    margin-top:15px;
+}
+
+</style>
+
+</head>
 <body>
 
-<h1>Poli Entrenamiento AI</h1>
+<div class="card">
+
+<h1>🏋️ Poli Entrenamiento AI</h1>
+
+<p>
+Pegá acá la rutina:
+</p>
+
+<textarea id="rutina"></textarea>
+
+<br>
+
+<button onclick="analizar()">
+Analizar
+</button>
+
+<div id="resultado"></div>
+
+</div>
 
 <script>
 
-alert("Javascript funcionando");
+const videos = {
+
+"sentadilla":"https://www.youtube.com/embed/YaXPRqUwItQ",
+"peso muerto":"https://www.youtube.com/embed/op9kVnSso6Q",
+"press banca":"https://www.youtube.com/embed/rT7DgCr-3pg",
+"plancha":"https://www.youtube.com/embed/pSHjTRCQxIw"
+
+};
+
+function analizar(){
+
+const texto =
+document.getElementById("rutina")
+.value
+.toLowerCase();
+
+const resultado =
+document.getElementById("resultado");
+
+resultado.innerHTML="";
+
+Object.keys(videos).forEach(ejercicio=>{
+
+if(texto.includes(ejercicio)){
+
+resultado.innerHTML += `
+
+<h2>💪 ${ejercicio}</h2>
+
+<iframe
+srcercicio]}
+</iframe>
+
+`;
+
+}
+
+});
+
+}
 
 </script>
 
